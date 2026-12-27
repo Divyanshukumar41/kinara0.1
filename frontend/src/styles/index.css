@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-family: 'DM Sans', sans-serif; color: #27372f; background: #f7f5ed; font-synthesis: none; text-rendering: optimizeLegibility; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #d5e4d2; color: #294737; }
+.sidebar-link { display: flex; align-items: center; gap: 12px; border-radius: 12px; padding: 11px 13px; color: rgba(39,55,47,.58); font-size: 12px; font-weight: 500; transition: all .18s ease; }
+.sidebar-link:hover { background: rgba(221,233,216,.6); color: #385a45; }
+.sidebar-link-active { background: #e5ede1; color: #385a45; font-weight: 700; }
+.form-input { display: block; width: 100%; border: 1px solid rgba(41,71,55,.12); border-radius: 12px; background: rgba(255,255,255,.72); padding: 12px 14px; color: #27372f; font-size: 13px; outline: none; transition: border-color .15s, box-shadow .15s; }
+.form-input:focus { border-color: #66866e; box-shadow: 0 0 0 3px rgba(102,134,110,.12); }
+.form-input::placeholder { color: rgba(39,55,47,.35); }
+.kinara-editor-content { min-height: 440px; padding: 24px; color: #35433a; font-family: 'Playfair Display', serif; font-size: 17px; line-height: 1.85; outline: none; }
+.kinara-editor-content p { margin: 0 0 1em; }
+.kinara-editor-content h1 { margin: .8em 0 .45em; font-size: 2em; font-weight: 700; line-height: 1.2; }
+.kinara-editor-content h2 { margin: .8em 0 .45em; font-size: 1.55em; font-weight: 700; line-height: 1.25; }
+.kinara-editor-content h3 { margin: .8em 0 .45em; font-size: 1.25em; font-weight: 700; }
+.kinara-editor-content ul, .kinara-editor-content ol { padding-left: 1.5em; margin: .7em 0; }
+.kinara-editor-content ul[data-type='taskList'] { list-style: none; padding-left: .2em; }
+.kinara-editor-content li[data-type='taskItem'] { display: flex; align-items: flex-start; gap: .6em; }
+.kinara-editor-content li[data-type='taskItem'] > label { margin-top: .35em; }
+.kinara-editor-content li[data-type='taskItem'] > div { flex: 1; }
+.kinara-editor-content blockquote { border-left: 3px solid #92a995; margin: 1em 0; padding-left: 1em; color: #607566; font-style: italic; }
+.kinara-editor-content a { color: #456f58; text-decoration: underline; }
+.kinara-editor-content p.is-editor-empty:first-child::before { color: rgba(39,55,47,.32); content: 'Let your thoughts find their way onto the page…'; float: left; height: 0; pointer-events: none; }
+@media (max-width: 640px) { .kinara-editor-content { min-height: 360px; padding: 18px; font-size: 16px; } }
+
+@media print { body { background: #fff !important; } aside, header, button { display: none !important; } main { padding: 0 !important; } .kinara-editor-content { min-height: 0; } }

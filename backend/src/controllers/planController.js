@@ -1,0 +1,12 @@
+const { z } = require('zod');
+const Plan = require('../models/Plan');
+const AppError = require('../utils/AppError');
+const asyncHandler = require('../utils/asyncHandler');
+const validate = require('../utils/validate');
+const schema = z.object({ title:z.string().trim().min(1).max(180), description:z.string().max(2000).optional(), tasks:z.array(z.object({ _id:z.string().optional(), text:z.string().trim().min(1).max(240), completed:z.boolean().optional(), priority:z.enum(['low','medium','high']).optional(), dueDate:z.string().datetime().nullable().optional() })).max(100).optional(), priority:z.enum(['low','medium','high']).optional(), dueDate:z.string().datetime().nullable().optional(), reminder:z.string().datetime().nullable().optional(), planType:z.enum(['daily','weekly','monthly','goal']).optional(), completed:z.boolean().optional() });
+const owned=async(id,userId)=>{const plan=await Plan.findOne({_id:id,userId});if(!plan)throw new AppError('Plan not found.',404,'PLAN_NOT_FOUND');return plan;};
+exports.list=asyncHandler(async(req,res)=>{const filter={userId:req.user._id};if(req.query.completed==='true')filter.completed=true;if(req.query.completed==='false')filter.completed=false;if(req.query.type)filter.planType=req.query.type;const plans=await Plan.find(filter).sort({dueDate:1,createdAt:-1}).lean();res.json({success:true,plans});});
+exports.create=asyncHandler(async(req,res)=>{const input=validate(schema,req.body);const plan=await Plan.create({...input,userId:req.user._id});res.status(201).json({success:true,plan});});
+exports.update=asyncHandler(async(req,res)=>{const input=validate(schema,req.body);const plan=await owned(req.params.id,req.user._id);Object.assign(plan,input);await plan.save();res.json({success:true,plan});});
+exports.remove=asyncHandler(async(req,res)=>{const plan=await owned(req.params.id,req.user._id);await plan.deleteOne();res.json({success:true,message:'Plan deleted.'});});
+exports.toggleTask=asyncHandler(async(req,res)=>{const plan=await owned(req.params.id,req.user._id);const task=plan.tasks.id(req.params.taskId);if(!task)throw new AppError('Task not found.',404,'TASK_NOT_FOUND');task.completed=!task.completed;plan.completed=plan.tasks.length>0&&plan.tasks.every(item=>item.completed);await plan.save();res.json({success:true,plan});});

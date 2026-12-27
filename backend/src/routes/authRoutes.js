@@ -1,0 +1,14 @@
+const router=require('express').Router();
+const rateLimit=require('express-rate-limit');
+const controller=require('../controllers/authController');
+const {requireAuth}=require('../middleware/auth');
+const authLimiter=rateLimit({windowMs:15*60*1000,limit:20,standardHeaders:'draft-7',legacyHeaders:false,message:{success:false,message:'Too many authentication attempts. Please try again later.'}});
+router.post('/register',authLimiter,controller.register);
+router.post('/login',authLimiter,controller.login);
+router.post('/refresh-token',controller.refresh);
+router.post('/logout',controller.logout);
+router.post('/forgot-password',authLimiter,controller.forgotPassword);
+router.post('/reset-password',authLimiter,controller.resetPassword);
+router.get('/me',requireAuth,controller.me);
+router.patch('/me',requireAuth,controller.updateProfile);
+module.exports=router;

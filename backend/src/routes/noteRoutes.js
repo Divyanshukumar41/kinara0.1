@@ -1,0 +1,15 @@
+const router=require('express').Router();
+const c=require('../controllers/noteController');
+router.get('/export/json',c.exportJson);
+router.get('/',c.list);
+router.post('/',c.create);
+router.get('/:id',c.getOne);
+router.put('/:id',c.update);
+router.delete('/:id',c.trash);
+router.delete('/:id/permanent',c.permanentlyDelete);
+router.patch('/:id/restore',c.restore);
+router.patch('/:id/favorite',c.favorite);
+router.patch('/:id/pin',c.pin);
+router.patch('/:id/archive',c.archive);
+router.get('/:id/export/markdown',c.exportMarkdown);
+module.exports=router;
